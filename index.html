@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz cumpleaños, Marisol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#2a1245; --noche2:#43206b; --frambuesa:#e8467c; --durazno:#ffb48a;
+    --menta:#7fe0c2; --crema:#fff1f6; --llama:#ffd35c;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"Nunito",system-ui,sans-serif; color:var(--crema);
+    background:radial-gradient(ellipse at 50% 85%,var(--noche2) 0%,var(--noche) 70%);
+    background-attachment:fixed; overflow-x:hidden;
+  }
+  main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px 48px;text-align:center;position:relative;z-index:1}
+  .saludo{font-size:clamp(1.1rem,3.5vw,1.5rem);color:var(--durazno);font-weight:600}
+  h1{
+    font-family:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;
+    font-size:clamp(2.6rem,10vw,5.5rem);line-height:1;margin:.15em 0 .1em;
+    color:var(--crema);text-shadow:0 4px 0 var(--frambuesa),0 8px 0 rgba(232,70,124,.35);
+  }
+  .edad{font-size:clamp(1.1rem,3.5vw,1.4rem);color:var(--menta);font-weight:600}
+  .pastel{width:min(340px,86vw);margin:28px 0 10px;overflow:visible}
+  .llama{transform-origin:50% 100%;animation:parpadeo .45s ease-in-out infinite alternate;transition:opacity .35s,transform .35s}
+  .llama:nth-of-type(2){animation-duration:.6s}
+  @keyframes parpadeo{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+  .apagado .llama{opacity:0;animation:none;transform:scale(.2)}
+  .humo{opacity:0}
+  .apagado .humo{animation:humo 1.6s ease-out forwards}
+  @keyframes humo{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-34px)}}
+  button{
+    font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer;border:0;border-radius:999px;
+    padding:.8em 1.6em;color:var(--noche);background:var(--llama);
+    box-shadow:0 5px 0 #c99a1f;transition:transform .12s,box-shadow .12s;
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a1f}
+  button:focus-visible{outline:3px solid var(--menta);outline-offset:4px}
+  .mensaje{max-width:34rem;margin-top:26px;font-size:1.15rem;line-height:1.65;opacity:0;transform:translateY(12px);transition:opacity .8s .4s,transform .8s .4s}
+  .mensaje strong{color:var(--durazno);font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;font-size:1.5rem;display:block;margin-bottom:.3em}
+  .apagado .mensaje{opacity:1;transform:none}
+  .pista{font-size:.95rem;opacity:.75;margin-top:14px}
+  .apagado .pista{display:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  .globo{position:fixed;bottom:-120px;width:44px;height:56px;border-radius:50% 50% 48% 48%;opacity:.85;animation:sube linear infinite;z-index:0}
+  .globo::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:60px;background:rgba(255,241,246,.4)}
+  @keyframes sube{to{transform:translateY(-130vh) translateX(24px)}}
+  @media (prefers-reduced-motion:reduce){
+    .llama,.globo{animation:none}.globo{display:none}
+  }
+</style>
+</head>
+<body>
+<main id="escena">
+  <p class="saludo">Hoy es un día especial</p>
+  <h1>¡Feliz cumpleaños, Marisol!</h1>
+  <p class="edad">Veintitrés años de ser tú</p>
+
+  <svg class="pastel" viewBox="0 0 300 290" role="img" aria-label="Pastel de cumpleaños con dos velas encendidas">
+    <ellipse cx="150" cy="268" rx="140" ry="17" fill="#f6d9e6"/>
+    <ellipse cx="150" cy="262" rx="140" ry="17" fill="#ffffff" opacity=".9"/>
+    <!-- piso inferior -->
+    <rect x="35" y="170" width="230" height="92" rx="14" fill="#8a4a2f"/>
+    <rect x="35" y="170" width="230" height="30" rx="14" fill="#fff1f6"/>
+    <path d="M35 190 q15 28 30 0 q15 38 30 0 q15 24 30 0 q15 34 30 0 q15 26 30 0 q15 40 30 0 q15 22 20 0 v-20 h-230z" fill="#fff1f6"/>
+    <circle cx="70" cy="232" r="5" fill="var(--menta)"/><circle cx="125" cy="244" r="5" fill="var(--durazno)"/>
+    <circle cx="180" cy="230" r="5" fill="var(--menta)"/><circle cx="232" cy="242" r="5" fill="var(--durazno)"/>
+    <!-- piso superior -->
+    <rect x="75" y="108" width="150" height="70" rx="12" fill="#e8467c"/>
+    <path d="M75 128 q12 24 25 0 q12 32 25 0 q12 20 25 0 q12 28 25 0 q12 22 25 0 v-20 h-125z" fill="#ffd1e0"/>
+    <circle cx="105" cy="158" r="5" fill="#fff1f6"/><circle cx="150" cy="166" r="5" fill="#fff1f6"/><circle cx="195" cy="156" r="5" fill="#fff1f6"/>
+    <!-- fresas -->
+    <g fill="#e0264f"><path d="M92 110 q12-18 24 0 q-12 12-24 0z"/><path d="M184 110 q12-18 24 0 q-12 12-24 0z"/></g>
+    <g fill="#3fae7a"><path d="M100 99 l4-6 l4 6z"/><path d="M192 99 l4-6 l4 6z"/></g>
+    <!-- velas -->
+    <rect x="128" y="64" width="12" height="46" rx="3" fill="#7fe0c2"/>
+    <rect x="128" y="76" width="12" height="6" fill="#fff1f6" opacity=".7"/><rect x="128" y="92" width="12" height="6" fill="#fff1f6" opacity=".7"/>
+    <rect x="160" y="64" width="12" height="46" rx="3" fill="#ffb48a"/>
+    <rect x="160" y="76" width="12" height="6" fill="#fff1f6" opacity=".7"/><rect x="160" y="92" width="12" height="6" fill="#fff1f6" opacity=".7"/>
+    <g class="llama"><path d="M134 62 q-11-16 0-30 q11 14 0 30z" fill="#ffd35c"/><path d="M134 60 q-5-9 0-17 q5 8 0 17z" fill="#fff1f6"/></g>
+    <g class="llama"><path d="M166 62 q-11-16 0-30 q11 14 0 30z" fill="#ffd35c"/><path d="M166 60 q-5-9 0-17 q5 8 0 17z" fill="#fff1f6"/></g>
+    <g class="humo" fill="none" stroke="#fff1f6" stroke-width="3" stroke-linecap="round"><path d="M134 58 q-6-10 0-18"/><path d="M166 58 q6-10 0-18"/></g>
+  </svg>
+
+  <button id="soplar" type="button">Soplar las velas</button>
+  <p class="pista">Pide un deseo antes de soplar</p>
+
+  <div class="mensaje" id="mensaje" aria-live="polite">
+    <strong>Que se cumpla tu deseo</strong>
+    Gracias por ser quien eres. Que este nuevo año venga lleno de risas, abrazos, buenas noticias y mucho pastel. Te mereces todo lo bonito.
+  </div>
+</main>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  var escena=document.getElementById('escena'),btn=document.getElementById('soplar');
+  var cv=document.getElementById('confeti'),cx=cv.getContext('2d');
+  var colores=['#e8467c','#ffb48a','#7fe0c2','#ffd35c','#fff1f6'],piezas=[],corriendo=false;
+  var reducir=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function ajustar(){cv.width=innerWidth;cv.height=innerHeight}
+  addEventListener('resize',ajustar);ajustar();
+
+  // globos de fondo
+  if(!reducir){
+    for(var i=0;i<9;i++){
+      var g=document.createElement('div');g.className='globo';
+      g.style.left=(5+i*11)+'%';g.style.background=colores[i%4];
+      g.style.animationDuration=(14+i*2.3)+'s';g.style.animationDelay=(-i*3)+'s';
+      document.body.appendChild(g);
+    }
+  }
+
+  function lanzar(){
+    for(var i=0;i<160;i++){
+      piezas.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.45,
+        vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,
+        w:6+Math.random()*7,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,
+        c:colores[Math.floor(Math.random()*colores.length)]});
+    }
+    if(!corriendo){corriendo=true;requestAnimationFrame(paso)}
+  }
+  function paso(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    piezas=piezas.filter(function(p){return p.y<innerHeight+20});
+    piezas.forEach(function(p){
+      p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();
+    });
+    if(piezas.length){requestAnimationFrame(paso)}else{corriendo=false;cx.clearRect(0,0,cv.width,cv.height)}
+  }
+
+  btn.addEventListener('click',function(){
+    var apagado=escena.classList.toggle('apagado');
+    if(apagado){
+      btn.textContent='Encender de nuevo';
+      if(!reducir)lanzar();
+    }else{
+      btn.textContent='Soplar las velas';
+    }
+  });
+})();
+</script>
+</body>
+</html>
